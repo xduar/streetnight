@@ -221,6 +221,21 @@ option {
     border-radius: 6px;
 }
 
+/* ══════════════════════════════════════════
+   RESPONSIVE MOBILE
+══════════════════════════════════════════ */
+@media (max-width: 575.98px) {
+    .admin-card {
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .btn-guardar {
+        font-size: 1rem;
+        margin-top: 20px;
+    }
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
     width: 8px;

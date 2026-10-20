@@ -245,3 +245,220 @@
   transform: scale(1.1);
   filter: brightness(1.1);
 }
+
+/* ══════════════════════════════════════════
+   TOAST SYSTEM
+══════════════════════════════════════════ */
+#toast-container {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.sn-toast {
+  background: rgba(10, 12, 16, 0.97);
+  border: 1px solid #444;
+  border-left: 4px solid;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(14px);
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.sn-toast.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ══════════════════════════════════════════
+   BACK TO TOP BUTTON
+══════════════════════════════════════════ */
+#btn-top {
+  position: fixed;
+  bottom: 116px;
+  right: 26px;
+  z-index: 1040;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(14, 16, 20, 0.92);
+  border: 2px solid #ff007f;
+  color: #ff007f;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+  pointer-events: none;
+}
+
+#btn-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#btn-top:hover {
+  background: rgba(255, 0, 127, 0.15);
+  box-shadow: 0 0 22px rgba(255, 0, 127, 0.6);
+}
+
+/* ══════════════════════════════════════════
+   CART BADGE POP ANIMATION
+══════════════════════════════════════════ */
+@keyframes badgePop {
+  0%,
+  100% { transform: translate(-50%, -50%) scale(1); }
+  40%  { transform: translate(-50%, -50%) scale(1.65); }
+}
+
+.badge-pop {
+  animation: badgePop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ══════════════════════════════════════════
+   SEARCH BAR
+══════════════════════════════════════════ */
+.input-group-buscar .form-control:focus {
+  border-color: #ff007f !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.2);
+  background-color: #111 !important;
+}
+
+/* ══════════════════════════════════════════
+   LOW STOCK BADGE
+══════════════════════════════════════════ */
+.badge-stock-bajo {
+  background-color: #e05c00;
+  color: #fff;
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT MODAL IMAGE
+══════════════════════════════════════════ */
+.img-producto-modal {
+  max-height: 340px;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════
+   QUANTITY BUTTONS
+══════════════════════════════════════════ */
+.btn-cantidad {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.btn-cantidad:hover {
+  border-color: #ff007f;
+  color: #ff007f;
+}
+
+/* ══════════════════════════════════════════
+   CATEGORY CARD TITLE RESPONSIVE
+══════════════════════════════════════════ */
+.cat-title {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .cat-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE (< 576px)
+══════════════════════════════════════════ */
+@media (max-width: 575.98px) {
+  /* Title */
+  .titulo-neon-avanzado {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+
+  /* Toast */
+  #toast-container {
+    top: 70px;
+    right: 8px;
+    left: 8px;
+  }
+
+  .sn-toast {
+    max-width: 100%;
+  }
+
+  /* Back to top — clear floating cart button */
+  #btn-top {
+    bottom: 88px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  /* Floating cart button — less margin */
+  #btn-carrito-flotante {
+    margin: 0.6rem !important;
+  }
+
+  /* Product card body — tighter on small screens */
+  .producto-card .card-body {
+    padding: 0.6rem !important;
+  }
+
+  .producto-card h5.nombre-producto {
+    font-size: 0.8rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .producto-card .fs-5 {
+    font-size: 1rem !important;
+  }
+
+  .producto-card .badge {
+    font-size: 0.65rem;
+    padding: 0.3em 0.5em;
+  }
+
+  /* Product modal image */
+  .img-producto-modal {
+    max-height: 200px;
+  }
+
+  /* Back button */
+  .btn-volver {
+    padding: 0.5rem 1.5rem !important;
+    font-size: 0.95rem;
+  }
+
+  /* Cart modal items */
+  #carrito-items-container {
+    max-height: 55vh;
+  }
+}

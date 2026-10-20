@@ -48,12 +48,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro | STREET NIGHT</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Ícono de la mascota en la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="assets/img/mascota.png">
 </head>
 <body class="text-white d-flex align-items-center" style="min-height: 100vh;">
 
@@ -70,10 +74,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <input type="text" name="usuario" class="form-control mb-3" placeholder="Ej: StreetVibes99" required>
                     
                     <label class="form-label">Contraseña</label>
-                    <input type="password" name="password" class="form-control mb-3" placeholder="••••••••" required>
+                    <div class="input-group mb-3">
+                        <input type="password" name="password" id="campo-pass" class="form-control" placeholder="••••••••" required>
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="togglePassword('campo-pass', this)" tabindex="-1" title="Mostrar/ocultar">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
 
                     <label class="form-label">Confirmar Contraseña</label>
-                    <input type="password" name="confirm_password" class="form-control mb-4" placeholder="••••••••" required>
+                    <div class="input-group mb-4">
+                        <input type="password" name="confirm_password" id="campo-pass2" class="form-control" placeholder="••••••••" required>
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="togglePassword('campo-pass2', this)" tabindex="-1" title="Mostrar/ocultar">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
                     
                     <button type="submit" class="btn btn-guardar w-100 py-2">REGISTRARSE ⚡</button>
                 </form>
@@ -86,6 +102,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
         </div>
     </div>
-
+    <script>
+    function togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        const icon  = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'bi bi-eye-slash';
+        } else {
+            input.type = 'password';
+            icon.className = 'bi bi-eye';
+        }
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

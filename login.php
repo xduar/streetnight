@@ -46,25 +46,40 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entrar | STREET NIGHT</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/admin.css">
+    <!-- Ícono de la mascota en la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="assets/img/mascota.png">
 </head>
 <body class="text-white d-flex align-items-center" style="min-height: 100vh;">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-4 admin-card">
                 <h2 class="text-center fuente-callejera mb-4" style="color: #ff007f; text-shadow: 0 0 10px #ff007f;">ENTRAR</h2>
-                
-                <?php if(isset($error)) echo "<p class='text-danger text-center fw-bold'>$error</p>"; ?>
 
-                <form method="POST">
+                <?php if (isset($error)): ?>
+                    <div class="alert alert-danger text-center py-2 fw-bold"><?php echo htmlspecialchars($error); ?></div>
+                <?php endif; ?>
+
+                <form method="POST" novalidate>
                     <label class="form-label">Usuario</label>
-                    <input type="text" name="usuario" class="form-control mb-3" required>
-                    
+                    <input type="text" name="usuario" class="form-control mb-3"
+                           autocomplete="username" required autofocus>
+
                     <label class="form-label">Contraseña</label>
-                    <input type="password" name="password" class="form-control mb-4" required>
-                    
+                    <div class="input-group mb-4">
+                        <input type="password" name="password" id="campo-password"
+                               class="form-control" autocomplete="current-password" required>
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="togglePassword('campo-password', this)" tabindex="-1"
+                                title="Mostrar/ocultar contraseña">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
                     <button type="submit" class="btn btn-guardar w-100 py-2">INGRESAR ⚡</button>
                 </form>
 
@@ -74,5 +89,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
         </div>
     </div>
+    <script>
+    function togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        const icon  = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'bi bi-eye-slash';
+        } else {
+            input.type = 'password';
+            icon.className = 'bi bi-eye';
+        }
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -162,3 +162,40 @@ body {
     background-color: #ff007f;
     box-shadow: 0 0 8px 2px #ff007f;
 }
+
+/* ══════════════════════════════════════════
+   NAVBAR RESPONSIVE
+══════════════════════════════════════════ */
+.navbar-brand.fuente-callejera,
+.navbar-brand.texto-neon-sutil {
+  font-size: 1.4rem;
+}
+
+@media (min-width: 768px) {
+  .navbar-brand.fuente-callejera,
+  .navbar-brand.texto-neon-sutil {
+    font-size: 2rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE (< 576px)
+══════════════════════════════════════════ */
+@media (max-width: 575.98px) {
+  .cabecera-neon,
+  .cabecera-seccion {
+    padding: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* Catalog section header */
+  .cabecera-seccion h2.fs-1 {
+    font-size: 1.8rem !important;
+  }
+
+  /* Hero banner — reduce vertical space */
+  #inicio.py-4 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
