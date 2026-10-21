@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('carritos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('producto_id')->constrained('productos')->onDelete('cascade');
+            $table->foreignId('variacion_producto_id')->constrained('variaciones_productos')->onDelete('cascade');
             $table->integer('cantidad')->unsigned();
             $table->timestamps();
+
+            $table->unique(['user_id', 'variacion_producto_id']);
         });
     }
 

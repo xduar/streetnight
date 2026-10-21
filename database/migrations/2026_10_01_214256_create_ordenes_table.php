@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('detalles_ordenes', function (Blueprint $table) {
+        Schema::create('ordenes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('orden_id')->constrained('ordenes')->onDelete('cascade');
-            $table->foreignId('producto_id')->constrained('productos')->onDelete('cascade');
-            $table->integer('cantidad')->unsigned();
-            $table->decimal('precio_unitario', 10, 2); // Aquí se congela el precio
+            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null'); // La orden se conserva si el usuario borra su cuenta
+            $table->decimal('total', 10, 2);
+            $table->enum('tipo_entrega', ['domicilio', 'tienda'])->default('domicilio');
+            $table->string('direccion_envio')->nullable();
+            $table->string('telefono_contacto', 20);
+            $table->enum('estado', ['pendiente', 'preparando', 'enviado', 'listo_para_recoger', 'entregado', 'cancelado'])->default('pendiente');
             $table->timestamps();
         });
     }

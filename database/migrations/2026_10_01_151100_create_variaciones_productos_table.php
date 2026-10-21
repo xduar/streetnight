@@ -21,6 +21,8 @@ return new class extends Migration
             $table->decimal('precio_descuento', 10, 2)->nullable();
             $table->boolean('activo')->default(true);
             $table->timestamps();
+
+            $table->unique(['producto_id', 'color', 'talla']);
         });
     }
 

@@ -16,8 +16,7 @@ return new class extends Migration
             $table->string('nombre', 100);
             $table->string('imagen', 255)->nullable();
             $table->decimal('precio', 10, 2);
-            $table->integer('stock')->unsigned(); // Bloquea números negativos
-            $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
+            $table->foreignId('categoria_id')->constrained('categorias')->onDelete('restrict');
             $table->string('marca', 50)->nullable();
             $table->boolean('activo')->default(true);
             $table->integer('descuento')->default(0);

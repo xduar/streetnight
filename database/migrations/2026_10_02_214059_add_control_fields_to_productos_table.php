@@ -19,8 +19,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('productos', function (Blueprint $table) {
-            // Borramos ambas columnas si hacemos rollback
-            $table->dropColumn(['activo', 'destacado']);
+            $table->dropColumn('destacado');
         });
     }
 };

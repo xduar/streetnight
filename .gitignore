@@ -25,3 +25,21 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Variantes de .env (solo se sube .env.example)
+.env.*
+!.env.example
+
+# Configuración personal de Claude Code
+# (lo compartido sí se sube: CLAUDE.md, AGENTS.md, .claude/skills, .mcp.json, boost.json)
+/.claude/settings.local.json
+/.claude/worktrees/
+CLAUDE.local.md
+
+# Respaldos de base de datos (pueden contener datos de usuarios)
+*.sql
+*.sql.gz
+!/database/schema/*.sql
+
+# Windows
+desktop.ini

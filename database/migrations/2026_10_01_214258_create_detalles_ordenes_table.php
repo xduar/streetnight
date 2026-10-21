@@ -6,22 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::create('ordenes', function (Blueprint $table) {
+        Schema::create('detalles_ordenes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->decimal('total', 10, 2);
-            $table->enum('tipo_entrega', ['domicilio', 'tienda'])->default('domicilio');
-            $table->string('direccion_envio')->nullable(); 
-            $table->string('telefono_contacto', 20);
-            $table->enum('estado', ['pendiente', 'preparando', 'enviado', 'listo_para_recoger', 'entregado', 'cancelado'])->default('pendiente');
+            $table->foreignId('orden_id')->constrained('ordenes')->onDelete('cascade');
+            $table->foreignId('variacion_producto_id')->constrained('variaciones_productos')->onDelete('restrict'); // No se puede borrar lo que ya se vendió
+            $table->integer('cantidad')->unsigned();
+            $table->decimal('precio_unitario', 10, 2); // Aquí se congela el precio
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::dropIfExists('ordenes');
+        Schema::dropIfExists('detalles_ordenes');
     }
 };
